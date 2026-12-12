@@ -43,7 +43,12 @@ RUN set -x \
 # && bun run build`). Install bun (brings its own runtime) and build with it —
 # npm without a lockfile resolves newer Rspack 2.1.x which rejects the
 # top-level `cache.type: filesystem` in rspack.common.js.
-RUN git clone -b ${VERSION} --single-branch --depth 1 https://github.com/bborbe/teamvault.git /teamvault
+# The app ref comes from the build context (`TEAMVAULT_REF`), not a build arg:
+# the shared cluster build Job passes only its own fixed args, so a VERSION arg
+# would never arrive on that path. `--build-arg VERSION=` still wins when given,
+# which keeps the local OrbStack build unchanged.
+COPY TEAMVAULT_REF /tmp/teamvault-ref
+RUN git clone -b "${VERSION:-$(cat /tmp/teamvault-ref)}" --single-branch --depth 1 https://github.com/bborbe/teamvault.git /teamvault
 ENV HOME=/teamvault
 WORKDIR /teamvault
 RUN curl -fsSL https://bun.sh/install | bash
