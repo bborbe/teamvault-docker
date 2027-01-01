@@ -1,6 +1,6 @@
 REGISTRY ?= docker.io
 IMAGE ?= bborbe/teamvault
-VERSION ?= 0.16.1-fix
+VERSION ?= 0.16.2-fix
 
 # BUILD_TARGET selects where `make build` runs. `local` uses the local Docker
 # daemon; any other value names a cluster alias (sun / nukedev / nukeprod) and
